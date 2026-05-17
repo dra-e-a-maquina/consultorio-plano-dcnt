@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<!--
+  ════════════════════════════════════════════════════════════════════════════
+  PLANO DE CUIDADO DCNT — SÉRIE CONSULTÓRIO
+  ────────────────────────────────────────────────────────────────────────────
+
+  Autoria: Dra. Luiza Ruiz
+  Conta: @dra.e.a.maquina
+  Criado: 16 de maio de 2026
+  GitHub: https://github.com/dra-e-a-maquina/consultorio-plano-dcnt
+  Licença: MIT + Medical Device Disclaimer
+
+  Esta ferramenta é de autoria original e protegida por copyright © 2026.
+  Qualquer uso, modificação ou redistribuição deve manter a atribuição de
+  autoria e estar em conformidade com a Licença MIT.
+
+  ════════════════════════════════════════════════════════════════════════════
+-->
+<html lang="pt-BR"
+      data-author="Dra. Luiza Ruiz"
+      data-account="@dra.e.a.maquina"
+      data-created="2026-05-16"
+      data-source="https://github.com/dra-e-a-maquina/consultorio-plano-dcnt"
+      data-version="1.0.0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Cuidado DCNT</title>
+
+    <!-- Author & Copyright Metadata -->
+    <meta name="author" content="Dra. Luiza Ruiz">
+    <meta name="copyright" content="Copyright © 2026 Dra. Luiza Ruiz — @dra.e.a.maquina">
+    <meta name="created" content="2026-05-16">
+    <meta name="source" content="https://github.com/dra-e-a-maquina/consultorio-plano-dcnt">
+    <meta name="license" content="MIT + Medical Device Disclaimer">
+
+    <!-- Dublin Core Metadata (Provenance & SEO) -->
+    <meta name="DC.creator" content="Dra. Luiza Ruiz">
+    <meta name="DC.issued" content="2026-05-16">
+    <meta name="DC.rights" content="© 2026 Dra. Luiza Ruiz — Licensed under MIT + Medical Device Disclaimer">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        /* ═════════════════════════════════════════════════════════════════════
+           PLANO DE CUIDADO DCNT — SÉRIE CONSULTÓRIO
+           Autora: Dra. Luiza Ruiz (@dra.e.a.maquina)
+           Criado: 16/05/2026
+           Licença: MIT + Medical Device Disclaimer
+           GitHub: github.com/dra-e-a-maquina/consultorio-plano-dcnt
+           ═════════════════════════════════════════════════════════════════════ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Assinatura de Autoria */
+            --author: "Dra. Luiza Ruiz";
+            --author-account: "@dra.e.a.maquina";
+            --created-date: "2026-05-16";
+            --license: "MIT + Medical Device Disclaimer";
+            --github-repo: "dra-e-a-maquina/consultorio-plano-dcnt";
+
+            /* Design System — Paleta Dra. Luiza */
+            --cream: #F5EFE6;
+            --soil: #2C1F14;
+            --green: #1D6A4A;
+            --warm-gray: #8A7A6A;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #f0ebe2;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            font-size: 18px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* FORMULÁRIO DE ENTRADA */
+        .form-section {
+            background: #F5EFE6;
+            border-left: 4px solid #1D6A4A;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .form-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: #2C1F14;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #8A7A6A;
+            margin-bottom: 8px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            border: 1px solid #D4B896;
+            background: #FFFBF5;
+            color: #2C1F14;
+        }
+
+        .dcnt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .dcnt-checkbox {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #D4B896;
+            background: #FFFBF5;
+            cursor: pointer;
+        }
+
+        .dcnt-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+            accent-color: #1D6A4A;
+        }
+
+        .dcnt-checkbox label {
+            margin: 0;
+            font-size: 14px;
+            font-family: 'Cormorant Garamond', serif;
+            cursor: pointer;
+            letter-spacing: 0;
+            text-transform: none;
+            color: #2C1F14;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background: #1D6A4A;
+            color: #F5EFE6;
+        }
+
+        .btn-primary:hover {
+            background: #165738;
+        }
+
+        .btn-secondary {
+            background: #D4B896;
+            color: #2C1F14;
+        }
+
+        .btn-secondary:hover {
+            background: #C4A87D;
+        }
+
+        /* PLANO DE CUIDADO */
+        .plano-section {
+            display: none;
+        }
+
+        .plano-section.active {
+            display: block;
+        }
+
+        .plano {
+            width: 210mm;
+            height: 297mm;
+            background: #F5EFE6;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            page-break-after: always;
+            position: relative;
+        }
+
+        .plano-header {
+            border-left: 4px solid #1D6A4A;
+            padding-left: 16px;
+            margin-bottom: 24px;
+        }
+
+        .plano-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: #2C1F14;
+            margin-bottom: 8px;
+        }
+
+        .plano-subtitle {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #8A7A6A;
+        }
+
+        .patient-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .info-field {
+            border-bottom: 1px solid #D4B896;
+            padding-bottom: 4px;
+        }
+
+        .info-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #8A7A6A;
+        }
+
+        .info-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: #2C1F14;
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        .dcnt-list {
+            background: #EDE4D6;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            border-left: 4px solid #B8962E;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: #2C1F14;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #2C1F14;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #D4B896;
+            padding-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        th {
+            background: #EDE4D6;
+            color: #2C1F14;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            letter-spacing: 0;
+            text-transform: none;
+            padding: 14px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #D4B896;
+            color: #2C1F14;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .alerts {
+            background: #FFF8E7;
+            border-left: 3px solid #C4733A;
+            padding: 16px;
+            margin-top: 12px;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .footer-section {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .signature-block {
+            text-align: center;
+            border-top: 1px solid #2C1F14;
+            padding-top: 40px;
+        }
+
+        .signature-line {
+            height: 40px;
+            border-top: 1px solid #2C1F14;
+            margin-bottom: 8px;
+        }
+
+        .signature-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 8px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #8A7A6A;
+        }
+
+        .warning {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            color: #2C1F14;
+            line-height: 1.9;
+            margin-top: 16px;
+            padding: 16px;
+            background: #FFF5E1;
+            border-left: 2px solid #C4733A;
+        }
+
+        .controls {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .btn-print {
+            background: #2C1F14;
+            color: #F5EFE6;
+        }
+
+        .btn-print:hover {
+            background: #1a140d;
+        }
+
+        .btn-back {
+            background: #D4B896;
+            color: #2C1F14;
+        }
+
+        .btn-back:hover {
+            background: #C4A87D;
+        }
+
+        /* PÁGINA DE CONTROLES */
+        .controles-section {
+            display: none;
+        }
+
+        .controles-section.active {
+            display: block;
+        }
+
+        .controles-page {
+            width: 210mm;
+            height: 297mm;
+            background: #F5EFE6;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            page-break-after: always;
+        }
+
+        .controles-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 900;
+            color: #2C1F14;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .controles-subtitle {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: #8A7A6A;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .paciente-nome {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: #2C1F14;
+            margin-bottom: 32px;
+            font-weight: 600;
+        }
+
+        .controles-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 32px;
+        }
+
+        .controles-table th {
+            background: #1D6A4A;
+            color: #F5EFE6;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            letter-spacing: 0;
+            text-transform: none;
+            padding: 14px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .controles-table td {
+            border: 1px solid #D4B896;
+            padding: 20px 10px;
+            color: #2C1F14;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            text-align: center;
+            height: 50px;
+        }
+
+        .controles-table tr:nth-child(odd) {
+            background: #FFFBF5;
+        }
+
+        .controles-table tr:nth-child(even) {
+            background: #FFF5E1;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .form-section {
+                display: none;
+            }
+
+            .plano, .controles-page {
+                box-shadow: none;
+                width: 100%;
+                height: 100%;
+                padding: 40px;
+                margin: 0;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            .btn-print-section {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .patient-info {
+                grid-template-columns: 1fr;
+            }
+
+            .dcnt-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-section {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            td, th {
+                padding: 8px 4px;
+            }
+
+            .controles-page {
+                padding: 20px;
+            }
+
+            .controles-table td {
+                padding: 15px 6px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+            justify-content: center;
+        }
+
+        .mode-buttons button {
+            flex: 0 1 auto;
+            width: auto;
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- FORMULÁRIO DE ENTRADA -->
+        <div class="form-section" id="formSection" data-signature="plano-dcnt-v1.0-luiza" data-source="@dra.e.a.maquina">
+            <h1>Seu Acompanhamento</h1>
+
+            <div class="form-group">
+                <label>Seu Nome</label>
+                <input type="text" id="patientName" placeholder="Nome completo" value="[Paciente]">
+            </div>
+
+            <div class="form-group">
+                <label>Sua Idade</label>
+                <input type="number" id="patientAge" placeholder="Sua idade em anos" value="60">
+            </div>
+
+            <div class="form-group">
+                <label>Data de Hoje</label>
+                <input type="text" id="patientDate" value="">
+            </div>
+
+            <div class="form-group">
+                <label>Diagnósticos</label>
+                <div class="dcnt-grid">
+                    <div class="dcnt-checkbox">
+                        <input type="checkbox" id="has" value="HAS">
+                        <label for="has">HAS</label>
+                    </div>
+                    <div class="dcnt-checkbox">
+                        <input type="checkbox" id="dm2" value="DM2">
+                        <label for="dm2">DM2</label>
+                    </div>
+                    <div class="dcnt-checkbox">
+                        <input type="checkbox" id="dm1" value="DM1">
+                        <label for="dm1">DM1</label>
+                    </div>
+                    <div class="dcnt-checkbox">
+                        <input type="checkbox" id="dislipidemia" value="Dislipidemia">
+                        <label for="dislipidemia">Dislipidemia</label>
+                    </div>
+                    <div class="dcnt-checkbox">
+                        <input type="checkbox" id="obesidade" value="Obesidade">
+                        <label for="obesidade">Obesidade</label>
+                    </div>
+                    <div class="dcnt-checkbox">
+                        <input type="checkbox" id="dpoc" value="DPOC">
+                        <label for="dpoc">DPOC</label>
+                    </div>
+                    <div class="dcnt-checkbox">
+                        <input type="checkbox" id="icc" value="ICC">
+                        <label for="icc">ICC</label>
+                    </div>
+                    <div class="dcnt-checkbox">
+                        <input type="checkbox" id="drc" value="DRC">
+                        <label for="drc">DRC</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mode-buttons">
+                <button class="btn-primary" onclick="gerarPlano()">Ver Orientações</button>
+                <button class="btn-secondary" onclick="gerarControles()">Registrar Controles</button>
+            </div>
+
+            <div class="button-group" style="margin-top: 12px;">
+                <button class="btn-secondary" onclick="limparFormulario()">Limpar</button>
+            </div>
+        </div>
+
+        <!-- PLANO DE CUIDADO -->
+        <div class="plano-section" id="planoSection">
+            <div class="plano">
+                <div class="plano-header">
+                    <div class="plano-title">Seu Plano</div>
+                    <div class="plano-subtitle" id="dcntTitle">DCNT</div>
+                </div>
+
+                <div class="patient-info">
+                    <div class="info-field">
+                        <div class="info-label">Você</div>
+                        <div class="info-value" id="displayPatientName"></div>
+                    </div>
+                    <div class="info-field">
+                        <div class="info-label">Idade</div>
+                        <div class="info-value" id="displayPatientAge"></div>
+                    </div>
+                    <div class="info-field">
+                        <div class="info-label">Data</div>
+                        <div class="info-value" id="displayPatientDate"></div>
+                    </div>
+                </div>
+
+                <div class="dcnt-list" id="dcntListDisplay"></div>
+
+                <!-- METAS -->
+                <div class="section">
+                    <div class="section-title">🎯 Suas Metas</div>
+                    <table id="metasTable">
+                        <thead>
+                            <tr>
+                                <th>O que medir</th>
+                                <th>Meta</th>
+                                <th>Com que frequência</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metasBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- EXAMES -->
+                <div class="section">
+                    <div class="section-title">🔬 Exames Importantes</div>
+                    <table id="examesTable">
+                        <thead>
+                            <tr>
+                                <th>Exame</th>
+                                <th>Com que frequência</th>
+                                <th>O que é ideal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="examesBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- SINAIS DE ALERTA -->
+                <div class="section">
+                    <div class="section-title">⚠️ Procure o Hospital se Sentir</div>
+                    <div class="alerts" id="alertasDisplay"></div>
+                </div>
+
+                <!-- ASSINATURA -->
+                <div class="footer-section">
+                    <div class="signature-block">
+                        <div class="signature-line"></div>
+                        <div class="signature-label">Assinatura do Médico</div>
+                    </div>
+                    <div class="signature-block">
+                        <div class="signature-line"></div>
+                        <div class="signature-label">Data</div>
+                    </div>
+                </div>
+
+                <!-- BOTÃO IMPRIMIR -->
+                <div style="text-align: center; margin-top: 32px;">
+                    <button class="btn-print" onclick="window.print()">🖨 Imprimir / Salvar como PDF</button>
+                </div>
+            </div>
+
+            <!-- BOTÃO VOLTAR -->
+            <div class="controls">
+                <button class="btn-back" onclick="voltarFormulario()">← Voltar</button>
+            </div>
+        </div>
+
+        <!-- PÁGINA DE CONTROLES -->
+        <div class="controles-section" id="controlesSection">
+            <div class="controles-page">
+                <div class="controles-title">Meus Controles</div>
+                <div class="controles-subtitle" id="controlesSubtitle">Registre aqui suas leituras</div>
+                <div class="paciente-nome" id="controlePacienteName"></div>
+
+                <table class="controles-table" id="controlesTable">
+                    <thead>
+                        <tr id="controlesHeaderRow"></tr>
+                    </thead>
+                    <tbody id="controlesTableBody"></tbody>
+                </table>
+
+                <!-- NOTA -->
+                <div style="text-align: center; margin-top: 40px; font-size: 12px; color: #8A7A6A; line-height: 1.6;">
+                    <p><strong>Traga esta folha preenchida na sua próxima consulta!</strong></p>
+                </div>
+
+                <!-- BOTÃO IMPRIMIR -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn-print" onclick="window.print()" style="width: auto; display: inline-block;">🖨 Imprimir</button>
+                </div>
+            </div>
+
+            <!-- BOTÃO VOLTAR -->
+            <div class="controls">
+                <button class="btn-back" onclick="voltarFormulario()">← Voltar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de dados DCNT - NOMES SIMPLIFICADOS
+        const dcntDatabase = {
+            HAS: {
+                nome: 'Pressão Alta',
+                nomeExtenso: 'Pressão Alta (Hipertensão)',
+                metas: [
+                    { parametro: 'Pressão do Sangue', meta: 'Até 130/80 (ou mais baixa)', frequencia: 'Todos os dias ou quando quiser' }
+                ],
+                exames: [
+                    { exame: 'Medir Pressão em Casa', frequencia: 'Todos os dias ou 1x por semana', alvo: 'Até 130/80' },
+                    { exame: 'Eletrocardiograma', frequencia: '1 vez por ano', alvo: 'Normal' },
+                    { exame: 'Dosagem no Sangue', frequencia: '1 vez por ano', alvo: 'Normal' }
+                ],
+                alertas: [
+                    'Pressão muito alta (acima de 180/120)',
+                    'Dor de cabeça forte na nuca',
+                    'Visão embaçada de repente',
+                    'Dificuldade para falar ou movimento fraco de um lado do corpo',
+                    'Dor no peito ou dificuldade de respirar'
+                ],
+                controlesCol1: 'Pressão (ex: 130/80)',
+                controlesCol2: ''
+            },
+            DM2: {
+                nome: 'Diabetes',
+                nomeExtenso: 'Diabetes Tipo 2',
+                metas: [
+                    { parametro: 'Açúcar do Sangue em Jejum', meta: 'Até 130', frequencia: '1 vez por semana ou conforme pedido' },
+                    { parametro: 'Teste do Açúcar (HbA1c)', meta: 'Até 7%', frequencia: 'A cada 3 meses' }
+                ],
+                exames: [
+                    { exame: 'Medir Açúcar de Manhã', frequencia: '1 vez por semana', alvo: 'Até 130' },
+                    { exame: 'Teste do Açúcar no Sangue', frequencia: 'A cada 3 meses', alvo: 'Até 7%' },
+                    { exame: 'Exame de Gordura no Sangue', frequencia: '1 vez por ano', alvo: 'Normal' },
+                    { exame: 'Exame dos Rins', frequencia: '1 vez por ano', alvo: 'Normal' }
+                ],
+                alertas: [
+                    'Muita sede e vontade frequente de urinar',
+                    'Cansaço que não passa',
+                    'Feridas que não cicatrizam',
+                    'Formigamento nos pés ou mãos',
+                    'Açúcar do sangue acima de 250'
+                ],
+                controlesCol1: 'Açúcar do Sangue (ex: 120)',
+                controlesCol2: ''
+            },
+            DM1: {
+                nome: 'Diabetes Tipo 1',
+                nomeExtenso: 'Diabetes Tipo 1',
+                metas: [
+                    { parametro: 'Açúcar do Sangue', meta: '80 a 180', frequencia: '4 a 6 vezes por dia' },
+                    { parametro: 'Teste do Açúcar', meta: 'Até 7%', frequencia: 'A cada 3 meses' }
+                ],
+                exames: [
+                    { exame: 'Medir Açúcar Diariamente', frequencia: '4 a 6 vezes por dia', alvo: '80 a 180' },
+                    { exame: 'Teste do Açúcar', frequencia: 'A cada 3 meses', alvo: 'Até 7%' },
+                    { exame: 'Exame dos Rins', frequencia: '1 vez por ano', alvo: 'Normal' }
+                ],
+                alertas: [
+                    'Tontura e suor frio (açúcar muito baixo)',
+                    'Muita sede e vontade de urinar',
+                    'Náusea e hálito com cheiro estranho',
+                    'Cansaço extremo',
+                    'Açúcar acima de 250'
+                ],
+                controlesCol1: 'Açúcar (ex: 150)',
+                controlesCol2: ''
+            },
+            Dislipidemia: {
+                nome: 'Colesterol Alto',
+                nomeExtenso: 'Colesterol e Gordura Alta no Sangue',
+                metas: [
+                    { parametro: 'Colesterol Total', meta: 'Até 200', frequencia: '1 vez por ano' },
+                    { parametro: 'Colesterol Ruim', meta: 'Até 100', frequencia: '1 vez por ano' },
+                    { parametro: 'Colesterol Bom', meta: 'Acima de 40 (H) ou 50 (M)', frequencia: '1 vez por ano' },
+                    { parametro: 'Triglicerídeos (Gordura)', meta: 'Até 150', frequencia: '1 vez por ano' }
+                ],
+                exames: [
+                    { exame: 'Exame de Sangue Completo', frequencia: '1 vez por ano', alvo: 'Colesterol até 200' }
+                ],
+                alertas: [
+                    'Dor no peito',
+                    'Dificuldade de respirar',
+                    'Pequenas bolinhas de gordura na pele',
+                    'Gordura acima do normal no sangue'
+                ],
+                controlesCol1: '',
+                controlesCol2: ''
+            },
+            Obesidade: {
+                nome: 'Peso Demais',
+                nomeExtenso: 'Peso em Excesso',
+                metas: [
+                    { parametro: 'Índice de Massa Corporal', meta: 'Até 30', frequencia: '1 vez por mês' },
+                    { parametro: 'Cintura', meta: 'Até 102 cm (H) ou 88 cm (M)', frequencia: '1 vez por mês' }
+                ],
+                exames: [
+                    { exame: 'Pesar e Medir', frequencia: '1 vez por mês', alvo: 'Perder 5 a 10% do peso' },
+                    { exame: 'Medir Cintura', frequencia: '1 vez por mês', alvo: 'Reduzir cintura' }
+                ],
+                alertas: [
+                    'Falta de ar ao fazer atividades',
+                    'Dor nas articulações',
+                    'Dor ou inchaço nos pés',
+                    'Ronco e sono ruim à noite'
+                ],
+                controlesCol1: '',
+                controlesCol2: ''
+            },
+            DPOC: {
+                nome: 'Doença dos Pulmões',
+                nomeExtenso: 'Doença Pulmonar Obstrutiva Crônica',
+                metas: [
+                    { parametro: 'Oxigênio no Sangue', meta: 'Acima de 88%', frequencia: 'Sempre que possível' },
+                    { parametro: 'Sem Crises Respiratórias', meta: 'Zero crises', frequencia: 'Sempre' }
+                ],
+                exames: [
+                    { exame: 'Medir Oxigênio', frequencia: '1 vez por dia', alvo: 'Acima de 88%' },
+                    { exame: 'Raio-X do Pulmão', frequencia: '1 vez por ano', alvo: 'Normal' }
+                ],
+                alertas: [
+                    'Falta de ar em repouso',
+                    'Lábios ou unhas roxas',
+                    'Tosse com catarro escuro ou com sangue',
+                    'Inchaço nos pés (sinal de cansaço do coração)',
+                    'Confusão ou sono demais'
+                ],
+                controlesCol1: '',
+                controlesCol2: ''
+            },
+            ICC: {
+                nome: 'Coração Cansado',
+                nomeExtenso: 'Coração Cansado (Insuficiência Cardíaca)',
+                metas: [
+                    { parametro: 'Pressão do Sangue', meta: 'Até 130/80', frequencia: 'Todos os dias' },
+                    { parametro: 'Peso', meta: 'Não ganhar mais de 2 kg por semana', frequencia: 'Todos os dias' },
+                    { parametro: 'Frequência Cardíaca', meta: '60 a 100 batidas', frequencia: 'Todos os dias' }
+                ],
+                exames: [
+                    { exame: 'Medir Pressão Diariamente', frequencia: 'Todos os dias', alvo: 'Até 130/80' },
+                    { exame: 'Pesar Diariamente', frequencia: 'Todos os dias', alvo: 'Não ganhar peso' },
+                    { exame: 'Ultrassom do Coração', frequencia: '1 vez por ano', alvo: 'Monitorar função' }
+                ],
+                alertas: [
+                    'Falta de ar ao deitar ou à noite',
+                    'Inchaço nos pés ou pernas',
+                    'Inchaço na barriga',
+                    'Ganho de peso muito rápido (2+ kg em dias)',
+                    'Confusão ou sonolência'
+                ],
+                controlesCol1: '',
+                controlesCol2: ''
+            },
+            DRC: {
+                nome: 'Rins Cansados',
+                nomeExtenso: 'Rins Cansados (Doença Renal Crônica)',
+                metas: [
+                    { parametro: 'Pressão do Sangue', meta: 'Até 130/80', frequencia: 'Todos os dias' },
+                    { parametro: 'Função dos Rins', meta: 'Manter estável', frequencia: 'A cada 3 meses' },
+                    { parametro: 'Proteína na Urina', meta: 'Zero ou muito pouca', frequencia: '1 vez por ano' }
+                ],
+                exames: [
+                    { exame: 'Medir Pressão', frequencia: 'Todos os dias', alvo: 'Até 130/80' },
+                    { exame: 'Exame de Sangue da Função Renal', frequencia: 'A cada 3 meses', alvo: 'Função estável' },
+                    { exame: 'Exame de Urina', frequencia: '1 vez por ano', alvo: 'Sem proteína' }
+                ],
+                alertas: [
+                    'Potássio muito alto no sangue (arritmia)',
+                    'Inchaço nos olhos, rosto ou pés',
+                    'Náusea ou vômito',
+                    'Falta de ar',
+                    'Pressão não controlada'
+                ],
+                controlesCol1: '',
+                controlesCol2: ''
+            }
+        };
+
+        // Definir data atual
+        document.getElementById('patientDate').value = new Date().toLocaleDateString('pt-BR');
+
+        function gerarPlano() {
+            const selectedDCNTs = [];
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+                selectedDCNTs.push(cb.value);
+            });
+
+            if (selectedDCNTs.length === 0) {
+                alert('Marque pelo menos uma doença');
+                return;
+            }
+
+            const patientName = document.getElementById('patientName').value;
+            const patientAge = document.getElementById('patientAge').value;
+            const patientDate = document.getElementById('patientDate').value;
+
+            const consolidado = consolidarDados(selectedDCNTs);
+
+            document.getElementById('displayPatientName').textContent = patientName;
+            document.getElementById('displayPatientAge').textContent = patientAge;
+            document.getElementById('displayPatientDate').textContent = patientDate;
+            document.getElementById('dcntTitle').textContent = selectedDCNTs.map(d => dcntDatabase[d].nome).join(' + ');
+            document.getElementById('dcntListDisplay').innerHTML =
+                '<strong>Suas Doenças:</strong> ' + selectedDCNTs.map(d => dcntDatabase[d].nomeExtenso).join('; ');
+
+            preencherTabela('metasBody', consolidado.metas);
+            preencherTabela('examesBody', consolidado.exames);
+
+            const alertasHTML = consolidado.alertas
+                .map(a => `<div style="margin-bottom: 8px;">• ${a}</div>`)
+                .join('');
+            document.getElementById('alertasDisplay').innerHTML = alertasHTML;
+
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('planoSection').classList.add('active');
+        }
+
+        function gerarControles() {
+            const selectedDCNTs = [];
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+                selectedDCNTs.push(cb.value);
+            });
+
+            const temHAS = selectedDCNTs.includes('HAS');
+            const temDM = selectedDCNTs.includes('DM2') || selectedDCNTs.includes('DM1');
+
+            if (!temHAS && !temDM) {
+                alert('Para registrar controles, marque HAS ou DM');
+                return;
+            }
+
+            const patientName = document.getElementById('patientName').value;
+
+            document.getElementById('controlePacienteName').textContent = `${patientName} — ${new Date().toLocaleDateString('pt-BR')}`;
+
+            const headerRow = document.getElementById('controlesHeaderRow');
+            headerRow.innerHTML = '';
+
+            const th1 = document.createElement('th');
+            th1.textContent = 'Data';
+            headerRow.appendChild(th1);
+
+            if (temHAS) {
+                const th = document.createElement('th');
+                th.textContent = 'Pressão (ex: 130/80)';
+                headerRow.appendChild(th);
+            }
+
+            if (temDM) {
+                const thJejum = document.createElement('th');
+                thJejum.textContent = 'Açúcar - Jejum (manhã)';
+                headerRow.appendChild(thJejum);
+
+                const thNoite = document.createElement('th');
+                thNoite.textContent = 'Açúcar - Antes de Dormir';
+                headerRow.appendChild(thNoite);
+            }
+
+            const th2 = document.createElement('th');
+            th2.textContent = 'Observações';
+            headerRow.appendChild(th2);
+
+            const tbody = document.getElementById('controlesTableBody');
+            tbody.innerHTML = '';
+
+            for (let i = 0; i < 15; i++) {
+                const tr = document.createElement('tr');
+                const tdData = document.createElement('td');
+                tdData.style.minWidth = '100px';
+                tr.appendChild(tdData);
+
+                if (temHAS) {
+                    const tdPA = document.createElement('td');
+                    tdPA.style.minWidth = '120px';
+                    tr.appendChild(tdPA);
+                }
+
+                if (temDM) {
+                    const tdJejum = document.createElement('td');
+                    tdJejum.style.minWidth = '130px';
+                    tr.appendChild(tdJejum);
+
+                    const tdNoite = document.createElement('td');
+                    tdNoite.style.minWidth = '140px';
+                    tr.appendChild(tdNoite);
+                }
+
+                const tdObs = document.createElement('td');
+                tdObs.style.minWidth = '120px';
+                tr.appendChild(tdObs);
+
+                tbody.appendChild(tr);
+            }
+
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('controlesSection').classList.add('active');
+        }
+
+        function consolidarDados(dcnts) {
+            const metas = [];
+            const exames = [];
+            const alertas = [];
+
+            const examesAdicionados = new Set();
+            const alertasAdicionados = new Set();
+
+            dcnts.forEach(dcnt => {
+                const data = dcntDatabase[dcnt];
+
+                data.metas.forEach(m => {
+                    metas.push(m);
+                });
+
+                data.exames.forEach(ex => {
+                    if (!examesAdicionados.has(ex.exame)) {
+                        exames.push(ex);
+                        examesAdicionados.add(ex.exame);
+                    }
+                });
+
+                data.alertas.forEach(alerta => {
+                    if (!alertasAdicionados.has(alerta)) {
+                        alertas.push(alerta);
+                        alertasAdicionados.add(alerta);
+                    }
+                });
+            });
+
+            return { metas, exames, alertas };
+        }
+
+        function preencherTabela(elementId, dados) {
+            const tbody = document.getElementById(elementId);
+            tbody.innerHTML = '';
+            dados.forEach(item => {
+                const tr = document.createElement('tr');
+                Object.values(item).forEach(valor => {
+                    const td = document.createElement('td');
+                    td.textContent = valor;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        function voltarFormulario() {
+            document.getElementById('formSection').style.display = 'block';
+            document.getElementById('planoSection').classList.remove('active');
+            document.getElementById('controlesSection').classList.remove('active');
+        }
+
+        function limparFormulario() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.getElementById('patientName').value = '[Paciente]';
+            document.getElementById('patientAge').value = '60';
+            document.getElementById('patientDate').value = new Date().toLocaleDateString('pt-BR');
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CONSOLE WATERMARK — PROTEÇÃO DE AUTORIA
+        // ═══════════════════════════════════════════════════════════════════════
+        console.clear();
+        console.log('%c╔════════════════════════════════════════════════════════════════╗', 'color: #1D6A4A; font-family: DM Mono; font-weight: bold;');
+        console.log('%c║  PLANO DE CUIDADO DCNT — Série Consultório                  ║', 'color: #1D6A4A; font-family: DM Mono; font-weight: bold;');
+        console.log('%c║  Autora: Dra. Luiza Ruiz (@dra.e.a.maquina)                ║', 'color: #2C1F14; font-family: DM Mono;');
+        console.log('%c║  Criado: 16/05/2026 | Licença: MIT + Medical Disclaimer    ║', 'color: #2C1F14; font-family: DM Mono;');
+        console.log('%c║  GitHub: github.com/dra-e-a-maquina/consultorio-plano-dcnt ║', 'color: #1D6A4A; font-family: DM Mono; font-weight: bold;');
+        console.log('%c╚════════════════════════════════════════════════════════════════╝', 'color: #1D6A4A; font-family: DM Mono; font-weight: bold;');
+        console.log('');
+        console.log('%cEsta ferramenta é de autoria original protegida por MIT License.', 'color: #C4733A; font-family: Cormorant Garamond; font-style: italic;');
+        console.log('%cUso, cópia ou modificação sem atribuição viola direitos autorais.', 'color: #C4733A; font-family: Cormorant Garamond; font-style: italic;');
+        console.log('');
+    </script>
+
+    <footer style="background: #EDE4D6; border-top: 1px solid #C4B5A8; padding: 16px 28px; text-align: center; font-family: 'DM Mono', monospace; font-size: 8px; color: #8A7A6A; letter-spacing: 0.1em; margin-top: 40px;" data-source="@dra.e.a.maquina" data-license="MIT + Medical Disclaimer">
+        © 2026 <strong>Dra. Luiza Ruiz</strong> —
+        <a href="https://instagram.com/dra.e.a.maquina" target="_blank" style="color: #1D6A4A; text-decoration: none;" data-author-link="true">@dra.e.a.maquina</a>
+        <br>
+        <span style="font-size: 7px;">
+            <a href="https://github.com/dra-e-a-maquina/consultorio-plano-dcnt" target="_blank" style="color: #1D6A4A; text-decoration: none;">Código-fonte</a>
+            — Licença MIT + Medical Device Disclaimer
+        </span>
+    </footer>
+</body>
+</html>
